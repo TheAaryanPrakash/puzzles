@@ -1,0 +1,70 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Quicksand";
+      font-weight: 700;
+      src: url("assets/fonts/quicksand-latin-700-normal.woff2") format("woff2");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #130b0e;
+      overflow: hidden;
+    }
+    .glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(223, 73, 123, 0.22) 0%, rgba(19, 11, 14, 0) 55%);
+    }
+    .word {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .word .inner {
+      font-family: "Quicksand", sans-serif;
+      font-weight: 700;
+      font-size: 148px;
+      letter-spacing: -0.01em;
+      color: #df497b;
+      text-shadow: 0 0 60px rgba(223, 73, 123, 0.35);
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-hook" data-width="1920" data-height="1080">
+    <div class="glow"></div>
+
+    <div id="word1" class="clip word" data-start="0" data-duration="0.83">
+      <div class="inner">WORDLE.</div>
+    </div>
+    <div id="word2" class="clip word" data-start="0.83" data-duration="0.82">
+      <div class="inner">CONNECTIONS.</div>
+    </div>
+    <div id="word3" class="clip word" data-start="1.65" data-duration="0.85">
+      <div class="inner">SUDOKU.</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Frame 0 is the social-player thumbnail: word1 is already landed, not entering from
+    // nothing, so the first frame reads as a real title card.
+    tl.set("#word1 .inner", { opacity: 1, scale: 1, filter: "blur(0px)" }, 0);
+    tl.fromTo(
+      "#word2 .inner",
+      { opacity: 0, scale: 0.82, filter: "blur(7px)" },
+      { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.14, ease: "power3.out" },
+      0.83,
+    );
+    tl.fromTo(
+      "#word3 .inner",
+      { opacity: 0, scale: 0.82, filter: "blur(7px)" },
+      { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.14, ease: "power3.out" },
+      1.65,
+    );
+
+    window.__timelines["scene-hook"] = tl;
+  </script>
+</template>

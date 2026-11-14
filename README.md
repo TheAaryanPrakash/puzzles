@@ -4,6 +4,11 @@ A private, invite-only daily puzzle site. Fourteen original browser puzzle games
 per game per day, shared by a small group of friends who sign in with Google and join by invite
 code. Streaks, a shareable spoiler-free result, friend groups, and group/global leaderboards.
 
+<video src="brag-output/brag.mp4" poster="brag-output/brag.jpg" controls muted width="100%"></video>
+
+*14 daily games (+ chess, just for fun) — all in one place, one link, every morning.*
+Music: "Happy Beats / Business Moves Vol. 1" by Sascha Ende, [ende.app](https://ende.app/en) (CC BY 4.0).
+
 ## Features
 
 - **14 daily games**, each a from-scratch build that evokes its original but isn't a clone:

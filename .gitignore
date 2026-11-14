@@ -16,3 +16,8 @@ __pycache__/
 
 # playwright-cli session output (snapshots, console logs)
 .playwright-cli/
+
+# HyperFrames /brag project — cache/artifacts and intermediate renders, not the deliverable
+brag-output/composition/.hyperframes/
+brag-output/composition/renders/
+brag-output/composition/node_modules/

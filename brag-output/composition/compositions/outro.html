@@ -1,0 +1,125 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Quicksand";
+      font-weight: 500;
+      src: url("assets/fonts/quicksand-latin-500-normal.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Quicksand";
+      font-weight: 700;
+      src: url("assets/fonts/quicksand-latin-700-normal.woff2") format("woff2");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #130b0e;
+      overflow: hidden;
+      font-family: "Quicksand", sans-serif;
+    }
+    .glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 38% 50%, rgba(249, 134, 172, 0.22) 0%, rgba(19, 11, 14, 0) 55%);
+    }
+    .content {
+      position: absolute;
+      left: 150px;
+      top: 0;
+      bottom: 0;
+      width: 900px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .content .word {
+      font-weight: 700;
+      font-size: 92px;
+      letter-spacing: -0.01em;
+      color: #f5eaee;
+      opacity: 0;
+    }
+    .content .word .accent {
+      color: #df497b;
+    }
+    .content .tagline {
+      margin-top: 22px;
+      font-weight: 500;
+      font-size: 38px;
+      color: #df497b;
+      opacity: 0;
+    }
+    .content .url {
+      margin-top: 30px;
+      font-weight: 500;
+      font-size: 28px;
+      color: #b899a3;
+      opacity: 0;
+    }
+    .proof {
+      position: absolute;
+      right: 150px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 430px;
+      height: 505px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid #874f62;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+    }
+    .proof img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-outro" data-width="1920" data-height="1080">
+    <div class="glow"></div>
+
+    <div class="content">
+      <div id="word" class="word">Sansita&rsquo;s <span class="accent">Puzzles</span></div>
+      <div id="tagline" class="tagline">Every game. One place.</div>
+      <div id="url" class="url">www.sansitalovespuzzles.xyz</div>
+    </div>
+
+    <div id="proof" class="proof">
+      <img src="assets/images/hub-grid.png" alt="" />
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // beat-locked: 17.02s (scene-local ~0.02s) — the outro wordmark lands on the track's own
+    // strong cue, right at the top of the wordless hold.
+    tl.fromTo(
+      "#word",
+      { opacity: 0, filter: "blur(8px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.26, ease: "power3.out" },
+      0.02,
+    );
+    tl.fromTo(
+      "#proof",
+      { opacity: 0, x: 24, filter: "blur(6px)" },
+      { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.3, ease: "power3.out" },
+      0.3,
+    );
+    tl.fromTo(
+      "#tagline",
+      { opacity: 0, filter: "blur(6px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power3.out" },
+      0.42,
+    );
+    tl.fromTo(
+      "#url",
+      { opacity: 0, filter: "blur(6px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power3.out" },
+      0.68,
+    );
+
+    window.__timelines["scene-outro"] = tl;
+  </script>
+</template>

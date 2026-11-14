@@ -1,0 +1,132 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Quicksand";
+      font-weight: 500;
+      src: url("assets/fonts/quicksand-latin-500-normal.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Quicksand";
+      font-weight: 600;
+      src: url("assets/fonts/quicksand-latin-600-normal.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Quicksand";
+      font-weight: 700;
+      src: url("assets/fonts/quicksand-latin-700-normal.woff2") format("woff2");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #130b0e;
+      overflow: hidden;
+      font-family: "Quicksand", sans-serif;
+    }
+    .glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 8%, rgba(223, 73, 123, 0.16) 0%, rgba(19, 11, 14, 0) 45%);
+    }
+    .headline {
+      position: absolute;
+      top: 54px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-weight: 700;
+      font-size: 54px;
+      letter-spacing: -0.01em;
+      color: #df497b;
+      opacity: 0;
+    }
+    .grid-wrap {
+      position: absolute;
+      top: 172px;
+      left: 110px;
+      right: 110px;
+      bottom: 64px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .card {
+      position: relative;
+      background: #1c1215;
+      border: 1px solid #874f62;
+      border-radius: 16px;
+      padding: 20px 22px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      overflow: hidden;
+      opacity: 0;
+    }
+    .card .bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: var(--accent);
+    }
+    .card .title {
+      font-weight: 600;
+      font-size: 28px;
+      color: #f5eaee;
+      margin-top: 4px;
+    }
+    .card .tag {
+      font-weight: 500;
+      font-size: 14.5px;
+      line-height: 1.28;
+      color: #b899a3;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-grid" data-width="1920" data-height="1080">
+    <div class="glow"></div>
+    <div class="headline">15 games. One Hub.</div>
+
+    <div class="grid-wrap">
+      <div class="card" id="c1" style="--accent:#367846"><div class="bar"></div><div class="title">Wordle</div><div class="tag" data-layout-ignore>Guess the word in 6 tries</div></div>
+      <div class="card" id="c2" style="--accent:#5144a7"><div class="bar"></div><div class="title">Quordle</div><div class="tag" data-layout-ignore>Four Wordles, nine shared guesses</div></div>
+      <div class="card" id="c3" style="--accent:#ebca47"><div class="bar"></div><div class="title">Spelling Bee</div><div class="tag" data-layout-ignore>Find words using the center letter</div></div>
+      <div class="card" id="c4" style="--accent:#9c581c"><div class="bar"></div><div class="title">Digits</div><div class="tag" data-layout-ignore>Hit the target with + − × ÷</div></div>
+      <div class="card" id="c5" style="--accent:#324b85"><div class="bar"></div><div class="title">Sudoku</div><div class="tag" data-layout-ignore>Every row, column and box, 1&ndash;9</div></div>
+      <div class="card" id="c6" style="--accent:#c8a641"><div class="bar"></div><div class="title">Connections</div><div class="tag" data-layout-ignore>Group sixteen words into four</div></div>
+      <div class="card" id="c7" style="--accent:#9b3b7b"><div class="bar"></div><div class="title">Mini Sudoku</div><div class="tag" data-layout-ignore>Pocket-sized &mdash; 6&times;6</div></div>
+      <div class="card" id="c8" style="--accent:#d4c4c9"><div class="bar"></div><div class="title">Mini Crossword</div><div class="tag" data-layout-ignore>A tiny crossword, fresh daily</div></div>
+      <div class="card" id="c9" style="--accent:#2b735b"><div class="bar"></div><div class="title">Worldle</div><div class="tag" data-layout-ignore>Guess the country&rsquo;s silhouette</div></div>
+      <div class="card" id="c10" style="--accent:#e7a540"><div class="bar"></div><div class="title">Zip</div><div class="tag" data-layout-ignore>Draw one path through every cell</div></div>
+      <div class="card" id="c11" style="--accent:#3b6ea5"><div class="bar"></div><div class="title">Flagle</div><div class="tag" data-layout-ignore>Guess the flag, tile by tile</div></div>
+      <div class="card" id="c12" style="--accent:#e46772"><div class="bar"></div><div class="title">Globle</div><div class="tag" data-layout-ignore>Guess the country by distance</div></div>
+      <div class="card" id="c13" style="--accent:#356e82"><div class="bar"></div><div class="title">Travle</div><div class="tag" data-layout-ignore>Chart a route, country to country</div></div>
+      <div class="card" id="c14" style="--accent:#be6d37"><div class="bar"></div><div class="title">States</div><div class="tag" data-layout-ignore>Guess the Indian state</div></div>
+      <div class="card" id="c15" style="--accent:#ad1f42"><div class="bar"></div><div class="title">Chess</div><div class="tag" data-layout-ignore>Play the computer, just for fun</div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo(
+      ".headline",
+      { opacity: 0, filter: "blur(8px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power3.out" },
+      0,
+    );
+
+    // 15 cards, ~0.3s apart, landing fast so the sequence reads as rhythm/density first,
+    // then the full grid holds for a couple of seconds so it reads as one object.
+    for (let i = 1; i <= 15; i++) {
+      const start = 0.15 + (i - 1) * 0.3;
+      tl.fromTo(
+        `#c${i}`,
+        { opacity: 0, y: 14, scale: 0.86, filter: "blur(5px)" },
+        { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out" },
+        start,
+      );
+    }
+
+    window.__timelines["scene-grid"] = tl;
+  </script>
+</template>

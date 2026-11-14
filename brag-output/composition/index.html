@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #130b0e;
+      }
+      #root {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        background: #130b0e;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="21"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div
+        id="scene-hook"
+        data-composition-id="scene-hook"
+        data-composition-src="compositions/hook.html"
+        data-start="0"
+        data-duration="2.5"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="scene-turn"
+        data-composition-id="scene-turn"
+        data-composition-src="compositions/turn.html"
+        data-start="2.5"
+        data-duration="1.5"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="scene-grid"
+        data-composition-id="scene-grid"
+        data-composition-src="compositions/grid.html"
+        data-start="4"
+        data-duration="7"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="scene-play"
+        data-composition-id="scene-play"
+        data-composition-src="compositions/play.html"
+        data-start="11"
+        data-duration="6"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="scene-outro"
+        data-composition-id="scene-outro"
+        data-composition-src="compositions/outro.html"
+        data-start="17"
+        data-duration="4"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- ───────────── audio ───────────── -->
+
+      <!-- Music bed: full under the hook, ducks under the voiceover (2.5-16.8s), restores and
+           swells for the wordless outro, fades to silence by the last frame. -->
+      <audio
+        id="music"
+        class="clip"
+        src="assets/music/happy-beats-business-moves-vol-1-by-ende-dot-app.mp3"
+        data-start="0"
+        data-duration="21"
+        data-track-index="10"
+        data-volume="1"
+        data-automation='{"version":1,"lanes":[{"target":"volume","points":[{"t":0,"v":0.55},{"t":2.4,"v":0.6},{"t":2.5,"v":0.33},{"t":16.8,"v":0.33},{"t":17,"v":0.62},{"t":19,"v":0.72},{"t":20.3,"v":0.35},{"t":21,"v":0}]}]}'
+      ></audio>
+
+      <!-- Voiceover (Kokoro af_heart, 14.3s) -->
+      <audio
+        id="vo"
+        class="clip"
+        src="assets/voiceover.wav"
+        data-start="2.5"
+        data-duration="14.3"
+        data-track-index="11"
+        data-volume="1"
+      ></audio>
+
+      <!-- SFX: sparse, motion-matched -->
+      <audio id="sfx-word1" class="clip" src="assets/sfx/click-soft.mp3" data-start="0" data-duration="0.37" data-track-index="12" data-volume="0.35"></audio>
+      <audio id="sfx-word2" class="clip" src="assets/sfx/click-soft.mp3" data-start="0.83" data-duration="0.37" data-track-index="12" data-volume="0.35"></audio>
+      <audio id="sfx-word3" class="clip" src="assets/sfx/click-soft.mp3" data-start="1.65" data-duration="0.37" data-track-index="12" data-volume="0.35"></audio>
+
+      <audio id="sfx-wipe" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="3.75" data-duration="0.57" data-track-index="13" data-volume="0.4"></audio>
+
+      <!-- Grid reveal: a pop on every other tile landing (sparse, not mushy) -->
+      <audio id="sfx-pop1" class="clip" src="assets/sfx/pop.mp3" data-start="4.15" data-duration="0.72" data-track-index="14" data-volume="0.28"></audio>
+      <audio id="sfx-pop2" class="clip" src="assets/sfx/pop.mp3" data-start="4.75" data-duration="0.72" data-track-index="15" data-volume="0.28"></audio>
+      <audio id="sfx-pop3" class="clip" src="assets/sfx/pop.mp3" data-start="5.35" data-duration="0.72" data-track-index="16" data-volume="0.28"></audio>
+      <audio id="sfx-pop4" class="clip" src="assets/sfx/pop.mp3" data-start="5.95" data-duration="0.72" data-track-index="17" data-volume="0.28"></audio>
+      <audio id="sfx-pop5" class="clip" src="assets/sfx/pop.mp3" data-start="6.55" data-duration="0.72" data-track-index="18" data-volume="0.28"></audio>
+      <audio id="sfx-pop6" class="clip" src="assets/sfx/pop.mp3" data-start="7.15" data-duration="0.72" data-track-index="19" data-volume="0.28"></audio>
+      <audio id="sfx-pop7" class="clip" src="assets/sfx/pop.mp3" data-start="7.75" data-duration="0.72" data-track-index="20" data-volume="0.28"></audio>
+
+      <!-- Scene 4: the real Wordle tile-flip beat -->
+      <audio id="sfx-chime" class="clip" src="assets/sfx/chime.mp3" data-start="11.05" data-duration="2.5" data-track-index="12" data-volume="0.35"></audio>
+
+      <!-- Outro wordmark landing: beat-locked near the 17.02s strong cue -->
+      <!-- beat-locked: 17.02s -->
+      <audio id="sfx-sparkle" class="clip" src="assets/sfx/sparkle.mp3" data-start="17.15" data-duration="1.8" data-track-index="12" data-volume="0.4"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
