@@ -125,8 +125,8 @@ pnpm dev
 | `pnpm build` | Type-check (`tsc -b`) and build |
 | `pnpm test` | Run the Vitest suite |
 | `pnpm test:db` | Run the Postgres schema/RLS/scoring tests against every migration, via PGlite |
-| `pnpm shot` | Playwright screenshots at 375px and 1280px, used for visual review |
-| `node scripts/upload-puzzles.ts` | Push generated puzzles from `content/` into Supabase |
+| `pnpm shot <url> <out.png> [width]` | Playwright screenshot of one page (1280px wide unless a width is given), used for visual review |
+| `npx tsx scripts/upload-puzzles.ts` | Push generated puzzles from `content/` into Supabase |
 
 ## Puzzle generation
 
